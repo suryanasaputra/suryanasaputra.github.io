@@ -1,207 +1,630 @@
 <!DOCTYPE html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <title>100 Intimate Romantic Moments</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.9.6/lottie.min.js"></script>
-    <style>
-      body {
-        background-color: #fdf4f7;
-        font-family: "Playfair Display", serif;
-        color: #5a2a35;
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suryana Saputra | Fullstack Engineer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #eaf4ff;
+      color: #111;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-weight: 700;
+    }
+
+    .card {
+      background: #fff;
+      border: 4px solid #111;
+      border-radius: 20px;
+      box-shadow: 10px 10px 0 #111;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translate(-6px, -6px);
+      box-shadow: 16px 16px 0 #111;
+    }
+
+    /* Navbar */
+
+    nav {
+      padding: 30px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #eaf4ff;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .menu {
+      display: flex;
+      gap: 35px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 600;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #dbeafe;
+      border: 3px solid #111;
+      border-radius: 15px;
+      box-shadow: 5px 5px 0 #111;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #444;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      background: #2563eb;
+      color: #fff;
+      padding: 16px 30px;
+      border: 3px solid #111;
+      border-radius: 15px;
+      box-shadow: 6px 6px 0 #111;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translate(-5px, -5px);
+      box-shadow: 12px 12px 0 #111;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #111;
+    }
+
+    .hero-card {
+      padding: 35px;
+    }
+
+    .hero-card h3 {
+      margin-bottom: 20px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+    }
+
+    .hero-card li {
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    /* Stats */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 35px;
+    }
+
+    .stat-card h2 {
+      font-size: 45px;
+      color: #2563eb;
+    }
+
+    /* Section */
+
+    .section-title {
+      font-size: 42px;
+      margin-bottom: 50px;
+    }
+
+    /* Experience */
+
+    .experience-grid {
+      display: grid;
+      gap: 35px;
+    }
+
+    .experience-card {
+      padding: 40px;
+    }
+
+    .year {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .experience-card h3 {
+      font-size: 28px;
+    }
+
+    .experience-card h4 {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .experience-card ul {
+      padding-left: 20px;
+    }
+
+    .experience-card li {
+      margin-bottom: 10px;
+    }
+
+    /* Skills */
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .skill {
+      background: #bfdbfe;
+      border: 3px solid #111;
+      box-shadow: 5px 5px 0 #111;
+      border-radius: 15px;
+      padding: 15px 25px;
+      font-weight: 700;
+    }
+
+    /* Projects */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      padding: 35px;
+    }
+
+    .project-card h3 {
+      margin-bottom: 20px;
+    }
+
+    /* Contact */
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-card {
+      padding: 50px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      border-top: 3px solid #111;
+      margin-top: 80px;
+    }
+
+    @media(max-width:900px) {
+
+      .hero-grid {
+        grid-template-columns: 1fr;
       }
 
-      .title-section {
-        background: url("https://i.imgur.com/1Ebd06F.jpg") no-repeat center
-          center;
-        background-size: cover;
-        text-align: center;
-        padding: 80px 20px 60px;
-        color: #fff;
-        position: relative;
+      .hero h1 {
+        font-size: 42px;
       }
 
-      .title-section h1 {
-        font-size: 36px;
-        font-weight: 700;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .progress-badge {
-        background-color: rgba(255, 255, 255, 0.85);
-        padding: 12px 24px;
-        border-radius: 30px;
-        display: inline-block;
-        margin-top: 20px;
-        font-weight: 500;
-        color: #5a2a35;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      .menu {
+        display: none;
       }
+    }
 
-      .task-card {
-        border: none;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        transition: transform 0.2s ease;
+    @media(max-width:600px) {
+      .stats {
+        grid-template-columns: 1fr;
       }
+    }
+  </style>
+</head>
 
-      .task-card:hover {
-        transform: translateY(-4px);
-      }
+<body>
 
-      .task-card img {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-      }
+  <nav>
+    <div class="container">
+      <div class="logo">Suryana Saputra.</div>
 
-      .task-title {
-        font-size: 16px;
-        font-weight: 500;
-        padding: 12px;
-        text-align: center;
-        background-color: #fff0f5;
-        color: #5a2a35;
-      }
-
-      .finish-label {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        background: url("https://i.imgur.com/nl4ZmdT.png") no-repeat;
-        background-size: contain;
-        width: 50px;
-        height: 50px;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="title-section">
-      <h1 class="text-dark">4 FAV PHOTO</h1>
-      <div class="progress-badge">4 Picture</div>
-    </div>
-
-    <div class="container py-5">
-      <div class="row g-4">
-        <div class="col-6 col-md-4 col-lg-3">
-          <div class="card task-card position-relative">
-            <img
-              src="assets/foto1.jpg"
-              alt="Menatap bintang bersama di malam yang sunyi"
-            />
-            <div class="task-title">Aku suka angle kamu</div>
-            <div class="finish-label"></div>
-          </div>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-          <div class="card task-card position-relative">
-            <img
-              src="assets/foto2.jpg"
-              alt="Menyusuri kota sambil berpegangan tangan"
-            />
-            <div class="task-title">Aku suka outfit kamu</div>
-            <div class="finish-label"></div>
-          </div>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-          <div class="card task-card position-relative">
-            <img
-              src="assets/foto3.jpg"
-              alt="Membacakan puisi cinta di telinganya"
-            />
-            <div class="task-title">Aku suka mata kamu</div>
-            <div class="finish-label"></div>
-          </div>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-          <div class="card task-card position-relative">
-            <img src="assets/foto4.jpg" alt="Sarapan di ranjang bersama" />
-            <div class="task-title">Aku suka senyum kamu</div>
-            <div class="finish-label"></div>
-          </div>
-        </div>
+      <div class="menu">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
+  </nav>
 
-    <script>
-      async function askUser() {
-        const { value: name } = await Swal.fire({
-          title: "Siapakah nama mu?",
-          input: "text",
-          inputPlaceholder: "Tulis namamu di sini...",
-          showCancelButton: true,
-          confirmButtonText: "Lanjut",
-          cancelButtonText: "Batal",
-          inputValidator: (value) => {
-            if (!value) return "Nama tidak boleh kosong";
-          },
-        });
+  <section class="hero">
+    <div class="container hero-grid">
 
-        if (!name) return;
+      <div>
 
-        const { value: age } = await Swal.fire({
-          title: "Berapa umur mu?",
-          input: "number",
-          inputPlaceholder: "Masukkan umur kamu...",
-          showCancelButton: true,
-          confirmButtonText: "Lanjut",
-          cancelButtonText: "Kembali",
-          inputValidator: (value) => {
-            if (!value || value <= 0) return "Masukkan umur yang valid";
-          },
-        });
+        <span class="badge">
+          Available for Fullstack Engineer & Technical Lead Opportunities
+        </span>
 
-        if (!age) return;
+        <h1>
+          Fullstack Engineer Building Scalable Enterprise Applications
+        </h1>
 
-        const confirm = await Swal.fire({
-          title: `Lanjutkan sebagai ${name} (${age} tahun)?`,
-          icon: "question",
-          showCancelButton: true,
-          confirmButtonText: "Ya, lanjut!",
-          cancelButtonText: "Batal",
-          reverseButtons: true,
-        });
+        <p>
+          Fullstack Engineer with 5+ years of experience developing ERP,
+          CRM, Recruitment Management Systems, and cloud-based business
+          solutions. Passionate about building scalable applications,
+          solving business problems, and leading teams to deliver
+          impactful digital products.
+        </p>
 
-        if (confirm.isConfirmed) {
-          Swal.fire({
-            title: "Selamat Ulang Tahun Sayang! 🎂",
-            html: `
-      <div id="lottie-birthday" style="width: 220px; height: 220px; margin: auto;"></div>
-      <p class="mt-3">Semoga semua keinginanmu terkabul hari ini! 🥳</p>
-    `,
-            showConfirmButton: false,
-            timer: 5000,
-            didOpen: () => {
-              lottie.loadAnimation({
-                container: document.getElementById("lottie-birthday"),
-                renderer: "svg",
-                loop: true,
-                autoplay: true,
-                path:
-                  "https://assets6.lottiefiles.com/packages/lf20_touohxv0.json",
-              });
-            },
-          });
-        }
-      }
+        <div class="buttons">
+          <a href="#" class="btn">Download CV</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
 
-      // Jalankan saat halaman dimuat
-      document.addEventListener("DOMContentLoaded", askUser);
-    </script>
+      </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+      <div class="card hero-card">
+
+        <h3>Tech Stack</h3>
+
+        <ul>
+          <li>⚡ Golang</li>
+          <li>⚡ Laravel</li>
+          <li>⚡ CodeIgniter</li>
+          <li>⚡ Vue.js</li>
+          <li>⚡ Docker</li>
+          <li>⚡ MySQL</li>
+          <li>⚡ PostgreSQL</li>
+          <li>⚡ RESTful API</li>
+        </ul>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="stats">
+
+        <div class="card stat-card">
+          <h2>5+</h2>
+          <p>Years Experience</p>
+        </div>
+
+        <div class="card stat-card">
+          <h2>10+</h2>
+          <p>Enterprise Projects</p>
+        </div>
+
+        <div class="card stat-card">
+          <h2>4</h2>
+          <p>Business Systems Built</p>
+        </div>
+
+        <div class="card stat-card">
+          <h2>2</h2>
+          <p>Leadership Roles</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+
+      <div class="card" style="padding:40px;">
+        <p>
+          I am a Fullstack Engineer with more than 5 years of experience
+          in designing, developing, and maintaining enterprise applications
+          and business digital solutions. I specialize in backend development,
+          system architecture, and database optimization, with hands-on
+          experience leading development teams and delivering scalable systems
+          that improve operational efficiency.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+
+      <h2 class="section-title">Professional Experience</h2>
+
+      <div class="experience-grid">
+
+        <div class="card experience-card">
+
+          <span class="year">
+            Mar 2021 - Present
+          </span>
+
+          <h3>Full Stack Developer</h3>
+          <h4>PT Tirta Varia Inti Pratama</h4>
+
+          <ul>
+            <li>Developed ERP and Distribution Management Systems to streamline business operations and improve data
+              integration.</li>
+            <li>Built a Recruitment Management System covering CV screening, psychological tests, interviews, and
+              onboarding processes.</li>
+            <li>Developed a CRM system to improve customer management and sales monitoring.</li>
+            <li>Optimized PostgreSQL and MySQL databases to improve application performance and scalability.</li>
+            <li>Collaborated with business users and stakeholders to deliver reliable software solutions.</li>
+          </ul>
+
+        </div>
+
+        <div class="card experience-card">
+
+          <span class="year">
+            Aug 2024 - Jun 2025
+          </span>
+
+          <h3>Technical Lead</h3>
+          <h4>PT Lingga Cipta Insania</h4>
+
+          <ul>
+            <li>Designed application architecture and development standards.</li>
+            <li>Led sprint planning, task allocation, and development monitoring.</li>
+            <li>Provided technical guidance, debugging, and problem-solving support.</li>
+            <li>Worked closely with stakeholders to deliver business-oriented solutions.</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <h2 class="section-title">Technical Skills</h2>
+
+      <div class="skills">
+        <div class="skill">PHP</div>
+        <div class="skill">Laravel</div>
+        <div class="skill">CodeIgniter</div>
+        <div class="skill">Vue.js</div>
+        <div class="skill">Golang</div>
+        <div class="skill">Docker</div>
+        <div class="skill">PostgreSQL</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">REST API</div>
+        <div class="skill">GitHub</div>
+        <div class="skill">Scrum</div>
+        <div class="skill">Microservices</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">Featured Projects</h2>
+
+      <div class="project-grid">
+
+        <div class="card project-card">
+          <h3>🚀 BymaxPOS</h3>
+          <p>
+            Cloud-based Point of Sale platform designed to help
+            businesses digitize sales operations, inventory management,
+            and reporting processes.
+          </p>
+        </div>
+
+        <div class="card project-card">
+          <h3>📋 Recruitment Management System</h3>
+          <p>
+            End-to-end recruitment platform that streamlines hiring
+            processes from candidate screening to onboarding.
+          </p>
+        </div>
+
+        <div class="card project-card">
+          <h3>🏢 ERP & Distribution Management System</h3>
+          <p>
+            Enterprise solution for inventory management,
+            sales orders, and distribution processes.
+          </p>
+        </div>
+
+        <div class="card project-card">
+          <h3>📈 CRM</h3>
+          <p>
+            Customer Relationship Management platform to improve
+            customer engagement and sales productivity.
+          </p>
+        </div>
+        <div class="card project-card">
+          <h3>🎓 Learning Management System</h3>
+          <p>
+            Web-based Learning Management System designed to facilitate online learning,
+            course management, assignment submission, and progress tracking for students
+            and instructors in a centralized platform.
+          </p>
+        </div>
+        <div class="card project-card">
+          <h3>🎓 Alumni Management System</h3>
+          <p>
+            A centralized platform for managing alumni data, organizing events,
+            sharing career opportunities, and strengthening engagement between
+            institutions and alumni communities.
+          </p>
+        </div>
+        <div class="card project-card">
+          <h3>👕 BymaxMerch</h3>
+          <p>
+            A custom merchandise platform that provides personalized apparel and promotional products,
+            enabling businesses and communities to order custom-branded items efficiently through a
+            digital ordering system.
+          </p>
+        </div>
+        <div class="card project-card">
+          <h3>💳 BymaxPay</h3>
+          <p>
+            A digital payment and top-up platform that enables users to purchase mobile credits,
+            data packages, e-wallet balances, and other digital products through a fast and
+            convenient transaction system.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <h2 class="section-title">Certifications</h2>
+
+      <div class="project-grid">
+
+        <div class="card project-card">
+          <h3>Scrum Project Management</h3>
+          <p>LKP DUTA</p>
+        </div>
+
+        <div class="card project-card">
+          <h3>Mastering Microservices Golang</h3>
+          <p>Build With Angga</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="card contact-card contact">
+
+        <h2>Let's Build Something Great Together</h2>
+
+        <br>
+
+        <p>
+          I am open to Fullstack Engineer, Senior Software Engineer,
+          Technical Lead, freelance, and consulting opportunities.
+        </p>
+
+        <br>
+
+        <a href="mailto:your@email.com" class="btn">
+          Contact Me
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Suryana Saputra • Fullstack Engineer • Built with HTML, CSS & JavaScript
+  </footer>
+
+</body>
+
 </html>
