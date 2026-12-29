@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suryana Saputra — Curriculum Vitae</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      color: #14213D;
+      background: #F5F9FF;
+      line-height: 1.55;
+      padding: 2rem 1rem;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      padding: 2.5rem;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-print {
+      background: #2563EB;
+      color: #FFFFFF;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .back-link {
+      color: #14213D;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    header {
+      border-bottom: 2px solid #14213D;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { font-size: 1.875rem; letter-spacing: -0.02em; }
+    .role { color: #2563EB; font-weight: 600; font-size: 1rem; margin-top: 0.25rem; }
+    .contact {
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+    section { margin-bottom: 1.5rem; }
+    h2 {
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2563EB;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+    h3 { font-size: 1rem; color: #14213D; }
+    .meta { font-size: 0.875rem; color: #475569; margin-bottom: 0.5rem; }
+    p, li { font-size: 0.9125rem; color: #334155; }
+    ul { padding-left: 1.2rem; margin-top: 0.35rem; }
+    li { margin-bottom: 0.25rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { border: none; padding: 0; }
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 1.25rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="back-link" href="../index.html">← Back to Portfolio</a>
+    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <main class="sheet">
+    <header>
+      <h1>SURYANA SAPUTRA</h1>
+      <div class="role">Forward Deployed Engineer · Solution Engineer · Full-Stack Engineer</div>
+      <div class="contact">
+        <span>Email: suryana.saputra2002@gmail.com</span>
+        <span>Phone: +62 812-8929-9026</span>
+        <span>LinkedIn: linkedin.com/in/suryana-saputra-83882b1aa</span>
+        <span>GitHub: github.com/suryanasaputra</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>Software &amp; Solution Engineer with 5+ years of experience working directly with stakeholders to understand operational challenges, design technical solutions, and deliver business applications from concept to production across 19 business applications (13 core daily systems) supporting 27 branches.</p>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+      <h3>PT Tirta Varia Inti Pratama (TVIP) — Full-Stack Engineer</h3>
+      <div class="meta">March 2021 – Present</div>
+      <p>Working directly with business users and stakeholders to translate operational challenges into technical solutions. Responsible for 19 applications (13 core daily operations apps, estimated 500–1,000 users).</p>
+      <ul>
+        <li>Gathering operational requirements and translating business needs into functional and technical specifications.</li>
+        <li>Designing and developing end-to-end applications; evaluating architecture, technology, and database structures.</li>
+        <li>Maintaining application performance and availability; coordinating CI/CD updates and production releases.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Academic Research &amp; Development</h2>
+      <h3>PT Lingga Cipta Insania — Research Team Lead (Academic R&amp;D Project)</h3>
+      <div class="meta">April 2024 – August 2025</div>
+      <ul>
+        <li>Led a five-member research team in an academic research and development project.</li>
+        <li>Coordinated backend and frontend development, task distribution, and GitHub collaboration.</li>
+        <li>Contributed to architecture and technical decisions.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <ul>
+        <li><strong>ERP &amp; Distribution Management System:</strong> Integrated ERP &amp; DMS supporting 27 branches in Banten, DKI Jakarta, and Lampung (inventory, Sales Orders, distribution, reporting).</li>
+        <li><strong>AI-Powered Recruitment Management System:</strong> Automated CV screening, psychometric assessment integration, and role-tailored interview question generation.</li>
+        <li><strong>Promotion Management &amp; Claim System:</strong> End-to-end promotion planning, approval workflows, app publication, and claim tracking.</li>
+        <li><strong>Bymax Monitor:</strong> Open-source Rust-based terminal application for VPS health, CPU, memory, disk, network, and process monitoring.</li>
+        <li><strong>Customer Relationship Management &amp; Learning Center / Performance Management:</strong> Centralized CRM and integrated LMS + KPI performance evaluation platforms.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technical Stack</h2>
+      <div class="grid-2">
+        <div><strong>Backend:</strong> PHP, Laravel, CodeIgniter, Node.js, Go (Gin), Rust</div>
+        <div><strong>Frontend:</strong> JavaScript, Vue.js, React.js, Bootstrap, Tailwind CSS, jQuery</div>
+        <div><strong>AI &amp; Automation:</strong> Llama 3, n8n, LLM Integration, Workflow Automation</div>
+        <div><strong>Database &amp; DevOps:</strong> PostgreSQL, MySQL, SQL Server, Docker, Git, GitHub, CI/CD, Linux, Nginx</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <h3>Universitas Pamulang</h3>
+      <div class="meta">Bachelor's Degree in Information Systems (S1) · GPA: 3.53 / 4.00</div>
+    </section>
+  </main>
+</body>
+</html>
